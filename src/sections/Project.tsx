@@ -8,6 +8,8 @@ export function Project({ editorial = false }: { editorial?: boolean }) {
   if (!project) return null;
   const demo = getConfirmedHref(project.demo);
   const repository = getConfirmedHref(project.repository);
+  const preview =
+    project.screenshots.status === 'confirmed' ? project.screenshots.value[0] : undefined;
   if (editorial)
     return (
       <ContentSection id="proyecto" title="Mis trabajos" className="selected-works">
@@ -23,17 +25,18 @@ export function Project({ editorial = false }: { editorial?: boolean }) {
             </span>
             <span className="work-row-category">{project.category}</span>
             <span className="work-row-action">Abrir Punto Drinks</span>
-            <span className="work-preview" aria-hidden="true">
-              <span>
-                PUNTO
-                <br />
-                DRINKS<span className="work-preview-dot">.</span>
+            {preview && (
+              <span className="work-preview" aria-hidden="true">
+                <img
+                  src={preview.src}
+                  alt=""
+                  width="1347"
+                  height="647"
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
-              <small>
-                Control de stock
-                <br />y gesti?n comercial
-              </small>
-            </span>
+            )}
           </a>
         </article>
       </ContentSection>
@@ -41,13 +44,25 @@ export function Project({ editorial = false }: { editorial?: boolean }) {
   return (
     <ContentSection id="proyecto" title={siteCopy.project.title}>
       <article className="project-layout" aria-labelledby="punto-drinks-titulo">
-        <div className="project-cover" aria-hidden="true">
-          <span className="project-wordmark">
-            {project.name}
-            <span>.</span>
-          </span>
-          <span className="project-cover-caption">{project.category}</span>
-        </div>
+        {preview ? (
+          <img
+            className="project-screenshot"
+            src={preview.src}
+            alt={preview.alt}
+            width="1347"
+            height="647"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <div className="project-cover" aria-hidden="true">
+            <span className="project-wordmark">
+              {project.name}
+              <span>.</span>
+            </span>
+            <span className="project-cover-caption">{project.category}</span>
+          </div>
+        )}
         <div className="project-details">
           <h3 id="punto-drinks-titulo">{project.name}</h3>
           <p className="project-category muted">{project.category}</p>

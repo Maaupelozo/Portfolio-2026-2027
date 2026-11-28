@@ -314,6 +314,13 @@ h1 > span {
   background: var(--color-surface);
 }
 
+.project-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
 .project-wordmark {
   max-width: 7ch;
   color: var(--color-accent);

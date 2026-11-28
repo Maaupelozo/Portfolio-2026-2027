@@ -26,7 +26,15 @@ export const projects: readonly Project[] = [
       value: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS'],
     },
     contribution: { status: 'pending', value: null },
-    screenshots: { status: 'pending', value: null },
+    screenshots: {
+      status: 'confirmed',
+      value: [
+        {
+          src: '/images/punto-drinks-preview.png',
+          alt: 'Pantalla de inicio de sesión de Punto Drinks.',
+        },
+      ],
+    },
     demo: { status: 'confirmed', value: 'https://puntodrinkrcia.netlify.app/' },
     repository: { status: 'pending', value: null },
   },
