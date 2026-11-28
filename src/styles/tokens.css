@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --color-background: #0b1018;
+  --color-surface: #111d2b;
+  --color-text: #f1f5f9;
+  --color-muted: #a8b7c8;
+  --color-accent: #6edbea;
+  --color-accent-hover: #a3ebf4;
+  --color-line: #2d3d50;
+  --font-body: 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Segoe UI', Arial, sans-serif;
+  --font-mono: Consolas, 'Courier New', monospace;
+  --content-width: 76rem;
+}
